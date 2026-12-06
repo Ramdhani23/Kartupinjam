@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KartuPinjam: Latihan Formula Spreadsheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#E9EEEC;--card:#FBFCFA;--ink:#17282B;--mut:#52666A;--line:#C5D0CD;--acc:#0E6666;--onacc:#fff;--stamp:#B8283A;--ok:#1E7A4C;--hl:#F3D36B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101A1C;--card:#172629;--ink:#E4EEEC;--mut:#9DB2B5;--line:#2B4044;--acc:#5FC4C0;--onacc:#0b1a1b;--stamp:#F0788A;--ok:#6FD3A0}}
+:root[data-theme="dark"]{--bg:#101A1C;--card:#172629;--ink:#E4EEEC;--mut:#9DB2B5;--line:#2B4044;--acc:#5FC4C0;--onacc:#0b1a1b;--stamp:#F0788A;--ok:#6FD3A0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.15;margin:0 0 .5rem}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800}h2{font-size:1.6rem;font-weight:800}h3{font-size:1.1rem;font-weight:600}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{padding:14px 0 6px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font:800 1.3rem "Bricolage Grotesque",system-ui,sans-serif}.brand span{color:var(--mut);font-size:.9rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;max-width:100%}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-current=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+section{display:none;padding:12px 0 40px}section.on{display:block}
+.lead{color:var(--mut);max-width:60ch}
+.libcard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:18px 0;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);position:relative;overflow:hidden}
+.libcard p{margin:0;line-height:32px}.libcard .tt{font:800 1.1rem "Bricolage Grotesque",system-ui,sans-serif}
+.libcard input[type=range]{width:100%;accent-color:var(--acc)}
+.stamp{display:inline-block;border:3px solid var(--stamp);color:var(--stamp);padding:2px 12px;border-radius:4px;font:800 1.15rem "Bricolage Grotesque",system-ui,sans-serif;transform:rotate(-3deg);margin:8px 0}
+.stamp.ok{border-color:var(--ok);color:var(--ok)}
+code,pre,.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-x:auto;margin:8px 0}
+.b{border:0;background:var(--acc);color:var(--onacc);padding:10px 18px;border-radius:8px;font:600 1rem inherit;cursor:pointer}
+.b.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}
+.q.done{border-left-color:var(--ok)}
+.fl{display:flex;gap:12px;flex-wrap:wrap}.fl label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mut);flex:1 1 150px}
+input[type=text]{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.fb{margin:8px 0 0;min-height:1.4em;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--stamp)}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.big{font:800 2.6rem "Bricolage Grotesque",system-ui,sans-serif}
+textarea{width:100%;min-height:110px;font:.85rem ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+@media (prefers-reduced-motion:no-preference){.stamp{transition:transform .15s}}
+</style></head><body>
+<div class="wrap">
+<header><div class="brand"><b>KartuPinjam</b><span>Latihan formula spreadsheet untuk sistem peminjaman Perpustakaan SMA Warga Surakarta</span></div>
+<nav id="nav" aria-label="Menu"></nav></header>
+
+<section id="start"><h1>Jadilah petugas perpustakaan.</h1>
+<p class="lead">Hitung denda, tulis formula, dan temukan rumus yang salah sebelum buku-bukunya salah dicatat. Isi namamu untuk mulai.</p>
+<div class="q"><div class="fl"><label>Nama<input type="text" id="nm" autocomplete="off"></label><label>Kelas<input type="text" id="kl" value="XII C" autocomplete="off"></label></div>
+<div class="row"><button class="b" id="go">Mulai belajar</button></div><p class="fb no" id="sf"></p></div></section>
+
+<section id="home"><h1>Kapan kartu ini disebut terlambat?</h1>
+<p class="lead">Geser tanggal pengembalian dan lihat hasilnya. Spreadsheet menghitung hal yang sama dengan satu rumus.</p>
+<div class="libcard"><p class="tt">Kartu Peminjaman: BK002 Bumi Manusia</p>
+<p>Dipinjam 05/11/2026. Batas kembali 12/11/2026.</p>
+<p><label for="dr">Dikembalikan tanggal <b id="dv">12</b> November 2026</label></p>
+<input type="range" id="dr" min="5" max="25" value="12" aria-label="Tanggal pengembalian">
+<div><span class="stamp" id="st"></span></div>
+<p><code>=IF(H2&gt;G2,"Terlambat","Tepat waktu")</code></p></div>
+<h2>Alur belajar</h2>
+<div class="grid"><div><h3>1. Materi</h3>Kartu ringkas fungsi yang dipakai.</div><div><h3>2. Hitung manual</h3>Tentukan batas, hari terlambat, dan denda.</div><div><h3>3. Susun formula</h3>Ketik rumus untuk sheet Peminjaman.</div><div><h3>4. Detektif bug</h3>Temukan penyebab rumus yang salah.</div><div><h3>5. Uji skenario</h3>Tentukan hasil yang seharusnya untuk tiap kasus uji.</div><div><h3>6. Evaluasi</h3>Lima soal pilihan ganda untuk menutup belajar.</div></div>
+<div class="row"><button class="b" data-v="materi">Mulai dari materi</button></div></section>
+
+<section id="materi"><h2>Kartu rumus</h2><p class="lead">Aturan sistem: lama pinjam 7 hari (Pengaturan!B2), denda Rp500 per hari (B3), tanggal acuan =TODAY() (B4).</p><div class="grid" id="mg"></div></section>
+<section id="l1"></section><section id="l2"></section><section id="l3"></section><section id="l4"></section><section id="ev"></section>
+<section id="rekap"><h2>Rekap belajar</h2><div id="rk"></div></section>
+</div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var S={n:"",k:"",r:{},t:{}};
+try{var raw=localStorage.getItem("kp1");if(raw)S=JSON.parse(raw)}catch(e){}
+function save(){try{localStorage.setItem("kp1",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var MAT=[["IF","=IF(kondisi,jika benar,jika salah)","Memilih hasil berdasarkan kondisi, misalnya status Terlambat atau Tepat waktu."],
+["IFERROR","=IFERROR(rumus,pesan)","Mengganti pesan error dengan tulisan yang jelas."],
+["VLOOKUP","=VLOOKUP(kunci,rentang,kolom,FALSE)","Mengambil data dari tabel lain berdasarkan kunci, misalnya judul dari ID buku."],
+["COUNTIF / COUNTIFS","=COUNTIFS(rentang1,kriteria1,rentang2,kriteria2)","Menghitung baris yang memenuhi satu atau beberapa kriteria."],
+["SUMIF","=SUMIF(rentang kriteria,kriteria,rentang jumlah)","Menjumlahkan nilai yang memenuhi kriteria, misalnya total denda satu peminjam."],
+["MAX","=MAX(0,H2-G2)","Memastikan hari terlambat tidak pernah negatif."],
+["Tanggal dan tanda $","=F2+Pengaturan!$B$2","Tanggal adalah angka sehingga bisa ditambah. Tanda $ mengunci alamat saat rumus disalin ke bawah."]];
+var L={
+l1:{t:"Level 1: Hitung manual",i:"Hitung dulu dengan tangan sebelum percaya pada rumus. Aturan: lama pinjam 7 hari, denda Rp500 per hari.",items:[
+{id:"a1",k:"f",q:"Dipinjam 05/11/2026 dan dikembalikan 16/11/2026.",f:[["Batas kembali (dd/mm)","12/11"],["Hari terlambat","4"],["Denda (Rp)","2000"]],h:"Batas = tanggal pinjam + 7 hari. Hari terlambat = tanggal kembali dikurangi batas."},
+{id:"a2",k:"f",q:"Dipinjam 03/11/2026 dan belum dikembalikan. Tanggal acuan 16/11/2026.",f:[["Batas kembali (dd/mm)","10/11"],["Hari terlambat","6"],["Denda (Rp)","3000"]],h:"Buku belum kembali, jadi bandingkan tanggal acuan dengan batas."},
+{id:"a3",k:"f",q:"Dipinjam 02/11/2026 dan dikembalikan 09/11/2026.",f:[["Batas kembali (dd/mm)","9/11"],["Hari terlambat","0"],["Denda (Rp)","0"]],h:"Dikembalikan tepat di hari batas masih dihitung tepat waktu."}]},
+l2:{t:"Level 2: Susun formula",i:"Ketik rumusnya seperti di sel spreadsheet. Spasi dan tanda koma atau titik koma tidak masalah.",items:[
+{id:"b1",k:"x",q:"Sel G2: batas kembali = tanggal pinjam (F2) ditambah lama pinjam dari Pengaturan!B2. Kunci alamat Pengaturan dengan $.",a:["=F2+Pengaturan!$B$2"],h:"Bentuknya =F2+ lalu alamat sel Pengaturan yang dikunci."},
+{id:"b2",k:"x",q:"Sel K2: denda = hari terlambat (J2) dikali denda per hari di Pengaturan!B3. Jangan ketik angka 500.",a:["=J2*Pengaturan!$B$3"],h:"Tarif harus diambil dari sel agar mudah diubah."},
+{id:"b3",k:"x",q:"Sel C2: tampilkan judul buku dari ID di B2, memakai sheet Buku A2:B100 (A = ID, B = judul), cocok persis. Bila kode tidak ada, tampilkan tulisan Kode tidak ditemukan.",a:["=IFERROR(VLOOKUP(B2,Buku!$A$2:$B$100,2,FALSE),\"Kode tidak ditemukan\")","=IFERROR(VLOOKUP(B2,Buku!$A$2:$B$100,2,0),\"Kode tidak ditemukan\")"],h:"IFERROR membungkus VLOOKUP. Kolom judul adalah kolom ke-2."},
+{id:"b4",k:"x",q:"Sheet Rekap: hitung jumlah peminjaman Andi Pratama (nama di kolom D) yang berstatus Terlambat (status di kolom I).",a:["=COUNTIFS(D:D,\"Andi Pratama\",I:I,\"Terlambat\")","=COUNTIFS(Peminjaman!$D$2:$D$200,\"Andi Pratama\",Peminjaman!$I$2:$I$200,\"Terlambat\")"],h:"Dua kriteria sekaligus berarti COUNTIFS dengan dua pasang rentang dan kriteria."},
+{id:"b5",k:"x",q:"Sel J2: hari terlambat. Jika H2 kosong, pakai tanggal acuan Pengaturan!B4; jika tidak, pakai H2. Selisihnya dengan G2, minimal 0.",a:["=IF(H2=\"\",MAX(0,Pengaturan!$B$4-G2),MAX(0,H2-G2))"],h:"IF(H2=\"\", kasus belum kembali, kasus sudah kembali), masing-masing dibungkus MAX(0, ...)."}]},
+l3:{t:"Level 3: Detektif bug",i:"Setiap rumus di bawah menghasilkan hasil yang salah. Pilih penyebabnya.",items:[
+{id:"c1",k:"c",q:"Buku yang belum jatuh tempo malah berstatus Terlambat.",code:"=IF(TODAY()<G2,\"Terlambat\",\"Tepat waktu\")",o:["Tanda perbandingan terbalik, seharusnya >","Fungsi TODAY tidak boleh dipakai","Teks harus ditulis tanpa tanda kutip"],c:0,e:"Terlambat berarti hari ini sudah melewati batas, jadi TODAY()>G2.",h:"Baca kondisinya dengan kata-kata."},
+{id:"c2",k:"c",q:"Rumus G2 benar, tetapi setelah disalin ke bawah batas kembali di baris lain salah.",code:"=F2+Pengaturan!B2",o:["F2 seharusnya F$2","Pengaturan!B2 bergeser jadi B3, B4, dan seterusnya; perlu $B$2","Tanda + harus diganti dengan SUM"],c:1,e:"Tanpa $, alamat ikut bergeser saat disalin. Kunci dengan Pengaturan!$B$2.",h:"Perhatikan alamat sel mana yang harus tetap."},
+{id:"c3",k:"c",q:"Judul buku menampilkan #N/A untuk kode BK009 yang tidak ada di sheet Buku.",code:"=VLOOKUP(B2,Buku!$A$2:$B$100,2,FALSE)",o:["Ganti FALSE dengan TRUE","Bungkus dengan IFERROR dan beri pesan Kode tidak ditemukan","Hapus baris BK009 dari sheet Peminjaman"],c:1,e:"#N/A muncul karena kunci tidak ketemu. IFERROR mengubahnya menjadi pesan yang jelas.",h:"Masalahnya bukan di rumus utama, tetapi di penanganan kasus tidak valid."},
+{id:"c4",k:"c",q:"Buku dikembalikan lebih awal, tetapi kolom hari terlambat menampilkan angka negatif.",code:"=H2-G2",o:["Tambahkan MAX(0, ...) agar hasil minimal nol","Ganti - dengan +","Ubah format sel menjadi teks"],c:0,e:"Kembali lebih awal membuat selisih negatif. MAX(0,H2-G2) memastikan hasilnya tidak di bawah nol.",h:"Cari fungsi yang menjaga nilai minimal."},
+{id:"c5",k:"c",q:"Denda per hari naik menjadi Rp1.000, dan petugas harus mengubah rumus di banyak sel.",code:"=J2*500",o:["Tarif ditulis langsung di rumus; simpan di Pengaturan!B3 dan rujuk dengan $B$3","Rumus harus memakai SUMIF","Kolom J harus dihapus"],c:0,e:"Aturan yang bisa berubah sebaiknya disimpan di satu sel, bukan diketik di rumus.",h:"Satu perubahan seharusnya cukup di satu tempat."}]},
+l4:{t:"Level 4: Uji skenario",i:"Jadilah penguji. Tentukan hasil yang seharusnya untuk tiap skenario sebelum melihat hasil sistem. Aturan: lama pinjam 7 hari, denda Rp500 per hari, tanggal acuan 16/11/2026.",items:[
+{id:"d1",k:"f",q:"S2 Kembali tepat waktu: dipinjam 02/11/2026, dikembalikan 06/11/2026.",f:[["Status","Tepat waktu"],["Hari terlambat","0"],["Denda (Rp)","0"]],h:"Batas kembali 09/11. Buku kembali sebelum batas."},
+{id:"d2",k:"f",q:"S3 Terlambat: dipinjam 06/11/2026, dikembalikan 16/11/2026.",f:[["Status","Terlambat"],["Hari terlambat","3"],["Denda (Rp)","1500"]],h:"Batas kembali 13/11. Selisih ke 16/11 adalah hari terlambat."},
+{id:"d3",k:"f",q:"S4 Belum kembali dan lewat batas: dipinjam 02/11/2026, belum dikembalikan.",f:[["Status","Terlambat"],["Hari terlambat","7"],["Denda (Rp)","3500"]],h:"Buku belum kembali, jadi bandingkan tanggal acuan 16/11 dengan batas 09/11."},
+{id:"d4",k:"f",q:"S8 Kode buku tidak ada: ID Buku di sheet Peminjaman diubah menjadi BK999, yang tidak ada di sheet Buku.",f:[["Judul yang tampil","Kode tidak ditemukan"],["Muncul error #N/A? (ya/tidak)","tidak"]],h:"Rumus judul dibungkus IFERROR, jadi pesan error diganti tulisan yang jelas."},
+{id:"d5",k:"f",q:"Stok BK002 Bumi Manusia adalah 2. Tiga siswa meminjamnya berturut-turut.",f:[["Stok setelah siswa 1","1"],["Stok setelah siswa 2","0"],["Peminjaman siswa 3 (diterima/ditolak)","ditolak"]],h:"Peminjaman ditolak saat stok 0, dan stok tidak dikurangi lagi."}]},
+ev:{t:"Evaluasi",i:"Lima soal pilihan ganda. Kerjakan sendiri tanpa membuka materi. Nilai akhir seluruh level dihitung di halaman Rekap.",items:[
+{id:"e1",k:"c",q:"Buku dipinjam 02/11/2026 dan dikembalikan 12/11/2026. Lama pinjam 7 hari, denda Rp500 per hari. Berapa dendanya?",o:["Rp1.000","Rp1.500","Rp5.000"],c:1,e:"Batas 09/11, terlambat 3 hari, 3 x Rp500 = Rp1.500.",h:"Cari batas kembali dulu."},
+{id:"e2",k:"c",q:"Fungsi apa yang tepat untuk menghitung jumlah peminjaman terlambat milik satu peminjam?",o:["COUNTIF","COUNTIFS","SUMIF"],c:1,e:"Ada dua syarat sekaligus (nama dan status), jadi COUNTIFS.",h:"Hitung berapa syarat yang harus terpenuhi."},
+{id:"e3",k:"c",q:"Mengapa ID buku harus unik?",o:["Agar setiap catatan dapat dikenali dan pencarian data tidak tertukar","Agar rumus menjadi lebih pendek","Agar stok bertambah otomatis"],c:0,e:"ID unik berfungsi sebagai kunci utama yang menghubungkan sheet Buku dan Peminjaman.",h:"Ingat fungsi kunci utama."},
+{id:"e4",k:"c",q:"Mengapa kasus buku dikembalikan tepat pada batas perlu diuji?",o:["Operator > dan >= sering tertukar sehingga hasil di batas bisa salah","Tanggal batas tidak pernah dipakai dalam rumus","Hanya kasus itu yang menghasilkan error"],c:0,e:"Kasus batas memeriksa apakah kondisi sudah memakai operator yang tepat.",h:"Pikirkan kesalahan umum pada perbandingan."},
+{id:"e5",k:"c",q:"Apa langkah pertama saat debugging?",o:["Hitung hasil yang seharusnya secara manual, lalu bandingkan dengan hasil sistem","Hapus semua rumus dan mulai ulang","Salin rumus dari teman"],c:0,e:"Tanpa hitungan manual, kamu tidak tahu mana yang salah.",h:"Mulai dari hasil yang seharusnya."}]}};
+var ALL=[].concat(L.l1.items,L.l2.items,L.l3.items,L.l4.items,L.ev.items);
+function nd(v){return String(v).toUpperCase().replace(/RP|HARI|\.|\s/g,"").replace(/\/2026$/,"").replace(/\b0+(\d)/g,"$1")}
+function nf(v){return String(v).toUpperCase().replace(/\s+/g,"").replace(/;/g,",").replace(/^=/,"")}
+function build(key){var d=L[key],h="<h2>"+d.t+"</h2><p class=lead>"+d.i+"</p>";
+d.items.forEach(function(it){var b="<div class=q id=q-"+it.id+"><p>"+esc(it.q)+"</p>";
+if(it.k=="f")b+="<div class=fl>"+it.f.map(function(x,i){return "<label>"+x[0]+"<input type=text data-i="+i+" autocomplete=off></label>"}).join("")+"</div>";
+if(it.k=="x")b+="<input type=text class=code data-i=0 placeholder=\"=...\" spellcheck=false autocomplete=off autocapitalize=off>";
+if(it.k=="c")b+=(it.code?"<pre>"+esc(it.code)+"</pre>":"")+it.o.map(function(o,i){return "<label class=opt><input type=radio name=r-"+it.id+" value="+i+"><span>"+esc(o)+"</span></label>"}).join("");
+b+="<div class=row><button class=b data-chk="+it.id+">Periksa</button><button class=\"b ghost\" data-h="+it.id+">Petunjuk</button></div><p class=fb id=fb-"+it.id+" role=status></p></div>";h+=b});
+$("#"+key).innerHTML=h;d.items.forEach(function(it){if(S.r[it.id]!==undefined)mark(it,true)})}
+function mark(it,quiet){var q=$("#q-"+it.id);q.classList.add("done");if(quiet){var f=$("#fb-"+it.id);f.className="fb ok";f.textContent="Selesai. Skor "+S.r[it.id]+" dari 1."}}
+function fb(id,ok,msg){var f=$("#fb-"+id);f.className="fb "+(ok?"ok":"no");f.textContent=msg}
+function check(id){var it=ALL.filter(function(x){return x.id==id})[0],q=$("#q-"+id),ok=false,msg="";
+if(it.k=="f"){var ins=q.querySelectorAll("input"),bad=[];it.f.forEach(function(x,i){if(nd(ins[i].value)!=nd(x[1]))bad.push(x[0])});ok=!bad.length;msg=ok?"Benar semua.":"Belum tepat pada: "+bad.join(", ")+"."}
+if(it.k=="x"){var v=nf(q.querySelector("input").value);ok=it.a.some(function(a){return nf(a)==v});msg=ok?"Rumus benar.":"Belum tepat. Periksa fungsi, alamat sel, dan tanda $."}
+if(it.k=="c"){var r=q.querySelector("input:checked");if(!r){fb(id,false,"Pilih salah satu jawaban dulu.");return}ok=+r.value==it.c;msg=ok?"Benar. "+it.e:"Belum tepat. Coba baca ulang rumusnya."}
+if(ok){if(S.r[id]===undefined){S.r[id]=S.t[id]?0.5:1;save()}mark(it,false);fb(id,true,msg+" Skor "+S.r[id]+" dari 1.")}
+else{S.t[id]=(S.t[id]||0)+1;save();fb(id,false,msg)}}
+function hint(id){var it=ALL.filter(function(x){return x.id==id})[0];fb(id,true,"Petunjuk: "+it.h);$("#fb-"+id).className="fb"}
+function rekap(){var rows="",tot=0,sum=0;
+[["l1","Level 1"],["l2","Level 2"],["l3","Level 3"],["l4","Level 4"],["ev","Evaluasi"]].forEach(function(p){var its=L[p[0]].items,s=0,n=0;its.forEach(function(i){if(S.r[i.id]!==undefined){s+=S.r[i.id];n++}});tot+=its.length;sum+=s;rows+="<tr><td>"+L[p[0]].t+"</td><td>"+n+" dari "+its.length+" soal</td><td>"+s+" dari "+its.length+"</td></tr>"});
+var pct=Math.round(sum/tot*100),ok=pct>=75;
+var csv="Nama,Kelas,Level 1,Level 2,Level 3,Level 4,Evaluasi,Nilai\n"+[S.n,S.k].map(function(x){return '"'+x+'"'}).join(",")+","+[L.l1,L.l2,L.l3,L.l4,L.ev].map(function(d){return d.items.reduce(function(a,i){return a+(S.r[i.id]||0)},0)}).join(",")+","+pct;
+$("#rk").innerHTML="<p>"+esc(S.n)+", kelas "+esc(S.k)+"</p><p class=big>"+pct+"</p><p class=\"fb "+(ok?"ok":"no")+"\">"+(ok?"Tuntas (KKM 75). Lanjutkan ke praktik di Google Spreadsheet.":"Belum tuntas (KKM 75). Ulangi soal yang belum selesai; jawaban benar pada percobaan pertama bernilai penuh, setelah salah bernilai setengah.")+"</p><table><tr><th>Level</th><th>Selesai</th><th>Skor</th></tr>"+rows+"</table><h3 style=margin-top:16px>Data untuk guru</h3><textarea id=csv readonly>"+esc(csv)+"</textarea><div class=row><button class=b id=cp>Salin data</button><button class=\"b ghost\" id=rs>Hapus semua skor</button></div><p class=fb id=rf></p>"}
+var VIEWS=[["home","Beranda"],["materi","Materi"],["l1","Level 1"],["l2","Level 2"],["l3","Level 3"],["l4","Level 4"],["ev","Evaluasi"],["rekap","Rekap"]];
+function go(v){if(!S.n){v="start"}document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id==v)});
+document.querySelectorAll("#nav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.v==v)});$("#nav").style.display=v=="start"?"none":"flex";
+if(v=="rekap")rekap();window.scrollTo(0,0)}
+$("#nav").innerHTML=VIEWS.map(function(v){return "<button data-v="+v[0]+">"+v[1]+"</button>"}).join("");
+$("#mg").innerHTML=MAT.map(function(m){return "<div><h3>"+m[0]+"</h3><pre>"+esc(m[1])+"</pre><p style=margin:0>"+m[2]+"</p></div>"}).join("");
+["l1","l2","l3","l4","ev"].forEach(build);
+function demo(){var d=+$("#dr").value,late=Math.max(0,d-12),s=$("#st");$("#dv").textContent=d;
+s.className="stamp"+(late?"":" ok");s.textContent=late?"Terlambat "+late+" hari, denda Rp"+(late*500).toLocaleString("id-ID"):"Tepat waktu"}
+$("#dr").addEventListener("input",demo);demo();
+document.addEventListener("click",function(e){var t=e.target,v=t.dataset&&t.dataset.v;
+if(v)return go(v);if(t.dataset.chk)return check(t.dataset.chk);if(t.dataset.h)return hint(t.dataset.h);
+if(t.id=="go"){var n=$("#nm").value.trim();if(!n){$("#sf").textContent="Isi namamu dulu.";return}S.n=n;S.k=$("#kl").value.trim()||"-";save();go("home")}
+if(t.id=="cp"){var ta=$("#csv");ta.select();var okc=false;try{okc=document.execCommand("copy")}catch(x){}$("#rf").className="fb "+(okc?"ok":"");$("#rf").textContent=okc?"Data tersalin.":"Teks sudah terpilih. Salin dengan Ctrl+C."}
+if(t.id=="rs"){if(!t.dataset.sure){t.dataset.sure=1;t.textContent="Yakin? Klik lagi untuk menghapus";return}S={n:S.n,k:S.k,r:{},t:{}};save();["l1","l2","l3","l4","ev"].forEach(build);rekap()}});
+go("home");
+</script></body></html>
